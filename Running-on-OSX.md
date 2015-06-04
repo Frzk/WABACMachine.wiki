@@ -62,7 +62,7 @@ Once this is done, you are just a few minutes away from running your brand new b
 
 ## Edit your configuration file
 
-Open your configuration file with your favorite editor. You'll see a few preferences that you can edit to suit your needs. We are going to uncomment (remove the '#') a few lines, and specify a value for *rsync_path*.
+Open your configuration file with your favorite editor (you may need to be *root* to do so). You'll see a few preferences that you can edit to suit your needs. We are going to uncomment (remove the '#') a few lines, and specify a value for *rsync_path*.
 
 First, find the line that starts with :
 
