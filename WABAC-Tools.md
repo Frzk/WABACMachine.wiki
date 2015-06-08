@@ -1,0 +1,48 @@
+The WABAC Machine repo contains a small file called **WABACMachine-tools.sh**.
+
+This file contains a few functions that may help you build your preflight/postflight scripts. You can either ignore it, or read it and use it if you find it useful.
+
+# How to use
+
+It's pretty simple. Download the file, put it wherever you want and `chmod 600` it.
+
+In your script(s), use `source` to import the functions. You can see an example of a `preflight.sh` script that makes use of it in the repo.
+
+# Available functions
+
+## OSX specific functions
+
+### Related to AFP
+
+#### osx_mount_afp_share
+Connect to the given host, and mount the given AFP share in the given mount point using the given credentials.
+
+This function takes 5 parameters :
+  1. Host
+  2. Share
+  3. User
+  4. Password
+  5. Mount point for the AFP share
+
+Example :
+
+    osx_mount_afp_share "myserver.local" "sharePoint" "john" "top5ecr3t" "/Volumes/sharePoint"
+
+#### osx_unmount_afp_share
+Unmount the given AFP share.
+
+This function takes 1 parameter :
+  1. Mount point of the AFP share
+
+Example :
+
+    osx_unmount_afp_share "/Volumes/sharePoint"
+
+### Related to sparsebundle files
+#### osx_mount_sparsebundle
+#### osx_unmount_sparsebundle
+
+### Related to Keychain
+#### osx_get_user_from_keychain_for_afp_share()
+#### osx_get_pass_from_keychain_for_afp_share()
+#### osx_get_pass_from_keychain_for_sparsebundle()
