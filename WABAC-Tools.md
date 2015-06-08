@@ -36,7 +36,7 @@ This function takes 1 parameter :
   1. Mount point of the AFP share
 
 Example :
-```
+```bash
 local afp_mount_point="/Volumes/sharePoint"
 osx_mount_afp_share "myserver.local" "sharePoint" "john" "top5ecr3t" "${afp_mount_point}"
 [...]
