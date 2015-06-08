@@ -37,7 +37,10 @@ This function takes 1 parameter :
 
 Example :
 ```
-osx_unmount_afp_share "/Volumes/sharePoint"
+local afp_mount_point="/Volumes/sharePoint"
+osx_mount_afp_share "myserver.local" "sharePoint" "john" "top5ecr3t" "${afp_mount_point}"
+[...]
+osx_unmount_afp_share "${afp_mount_point}"
 ```
 
 ### Related to sparsebundle files
@@ -63,7 +66,10 @@ This function takes 1 parameters :
 
 Example :
 ```bash
-osx_unmount_sparsebundle "/Volumes/backup"
+local sparsebundle_mount_point
+sparsebundle_mount_point=$(osx_mount_sparsebundle "/Volumes/sharePoint/backup.sparsebundle" "top5ecr3t")
+[...]
+osx_unmount_sparsebundle "${sparsebundle_mount_point}"
 ```
 
 ### Related to Keychain
