@@ -25,8 +25,9 @@ This function takes 5 parameters :
   5. Mount point for the AFP share
 
 Example :
-
-    osx_mount_afp_share "myserver.local" "sharePoint" "john" "top5ecr3t" "/Volumes/sharePoint"
+```bash
+osx_mount_afp_share "myserver.local" "sharePoint" "john" "top5ecr3t" "/Volumes/sharePoint"
+```
 
 #### osx_unmount_afp_share
 Unmount the given AFP share.
@@ -35,14 +36,70 @@ This function takes 1 parameter :
   1. Mount point of the AFP share
 
 Example :
-
-    osx_unmount_afp_share "/Volumes/sharePoint"
+```
+osx_unmount_afp_share "/Volumes/sharePoint"
+```
 
 ### Related to sparsebundle files
+
 #### osx_mount_sparsebundle
+Mount the given sparsebundle file.
+
+This function takes 2 parameters :
+  1. Path to the sparsebundle file to mount.
+  2. Password needed to mount the sparsebundle file.
+
+Example :
+```bash
+local sparsebundle_mount_point
+sparsebundle_mount_point=$(osx_mount_sparsebundle "/Volumes/sharePoint/backup.sparsebundle" "top5ecr3t")
+```
+
 #### osx_unmount_sparsebundle
+Unmount the given sparsebundle file.
+
+This function takes 1 parameters :
+  1. Mount point of the sparsebundle file.
+
+Example :
+```bash
+osx_unmount_sparsebundle "/Volumes/backup"
+```
 
 ### Related to Keychain
+
 #### osx_get_user_from_keychain_for_afp_share()
+Retrieve the user name for the given AFP host in the System keychain.
+
+This function takes 1 parameter :
+  1. AFP host.
+
+Example :
+```bash
+local user
+user=$(osx_get_user_from_keychain_for_afp_share "backup.local")
+```
+
 #### osx_get_pass_from_keychain_for_afp_share()
+Retrieve the password for the given AFP host in the System keychain.
+
+This function takes 1 parameter :
+  1. AFP host.
+
+Example :
+```bash
+local password
+password=$(osx_get_pass_from_keychain_for_afp_share "backup.local")
+```
+
 #### osx_get_pass_from_keychain_for_sparsebundle()
+Retrieve the password for the given sparsebundle in the System keychain.
+
+This function takes 1 parameter :
+  1. Path to the sparsebundle file.
+
+Example :
+```bash
+local sparse_password
+sparse_password=$(osx_get_pass_from_keychain_for_sparsebundle "/Volumes/sharePoint/backup.sparsebundle")
+```
