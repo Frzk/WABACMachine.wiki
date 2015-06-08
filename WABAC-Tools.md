@@ -10,6 +10,8 @@ In your script(s), use `source` to import the functions. You can see an example 
 
 # Available functions
 
+I'll try to keep this section up-to-date. If you see something missing, drop me a line and I'll fix it ASAP.
+
 ## OSX specific functions
 
 ### Related to AFP
