@@ -15,7 +15,7 @@ Sadly, if you plan to use a rsync module or SSH, you can't use mount. But you ma
 # Working with AFP, SMB or NFS
 
 There are basically 2 ways of getting this working. You can either:
-  - Create an entry in your `etc/fstab` file,
+  - Create an entry in your `/etc/fstab` file,
   - Mount the share point on the fly (and unmount it when the backup is done).
 
 The first method isn't covered by this documentation. You will easily find help about this subject on the Internet.
