@@ -24,6 +24,7 @@ I'll try to keep this section up-to-date. If you see something missing, drop me 
     - [osx_get_pass_from_keychain_for_afp_share](#osx_get_pass_from_keychain_for_afp_share)
     - [osx_get_pass_from_keychain_for_sparsebundle](#osx_get_user_from_keychain_for_sparsebundle)
   - [Related to Notifications](#related-to-notifications)
+    - [osx_notify](#osx_notify)
 
 ## OSX specific functions
 
