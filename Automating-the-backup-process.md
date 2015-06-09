@@ -135,5 +135,9 @@ And add an entry for the WABAC Machine :
 ```
 @hourly /path/to/WABACMachine.sh backup -c <config_file>
 ```
+If you want to [[monitor the WABAC Machine|monitor-the-backup-process]], it's a good idea to redirect the WABAC Machine outputs to a specific file. The crontab entry becomes :
+```
+@hourly /path/to/WABACMachine.sh backup -c <config_file> > /var/log/WABACMachine.log 2>&1
+```
 
 Save the file. You're done !
