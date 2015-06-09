@@ -12,6 +12,19 @@ In your script(s), use `source` to import the functions. You can see an example 
 
 I'll try to keep this section up-to-date. If you see something missing, drop me a line and I'll fix it ASAP.
 
+- [OSX specific functions](#osx-specific-functions)
+  - [Related to AFP](#related-to-afp)
+    - [osx_mount_afp_share](#osx_mount_afp_share)
+    - [osx_unmount_afp_share](#osx_unmount_afp_share)
+  - [Related to sparsebundle](#related-to-sparsebundle)
+    - [osx_mount_sparsebundle](#osx_mount_sparsebundle)
+    - [osx_unmount_sparsebundle](#osx_unmount_sparsebundle)
+  - [Related to Keychain](#related-to-keychain)
+    - [osx_get_user_from_keychain_for_afp_share](#osx_get_user_from_keychain_for_afp_share)
+    - [osx_get_pass_from_keychain_for_afp_share](#osx_get_pass_from_keychain_for_afp_share)
+    - [osx_get_pass_from_keychain_for_sparsebundle](#osx_get_user_from_keychain_for_sparsebundle)
+  - [Related to Notifications](#related-to-notifications)
+
 ## OSX specific functions
 
 ### Related to AFP
@@ -110,4 +123,18 @@ Example :
 ```bash
 local sparse_password
 sparse_password=$(osx_get_pass_from_keychain_for_sparsebundle "/Volumes/sharePoint/backup.sparsebundle")
+```
+
+### Related to Notifications
+
+#### osx_notify()
+Display a notification.
+
+This function takes 2 parameters :
+  1. Title
+  2. Message
+
+Example :
+```bash
+osx_notify "The WABAC Machine" "Successfully backed up 125Mo."
 ```
