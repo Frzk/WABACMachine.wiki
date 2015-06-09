@@ -57,7 +57,7 @@ IOSchedulingPriority=7
 IOSchedulingClass=best-effort
 StandardOutput=journal
 StandardError=journal
-ExecStart=/path/to/WABACMachine.sh
+ExecStart=/path/to/WABACMachine.sh backup -c /path/to/config_file.conf
 ```
 
 At this point you might want to disable the hourly timer if you haven't setup your WABAC Machine properly. To do so, run :
@@ -71,7 +71,58 @@ Setup your WABAC Machine, test it, and re-enable `timer-hourly.timer` after.
 
 ## Using launchd (OSX)
 
-FIXME
+With OSX, the best way to automate a process such as the WABAC Machine is to create a *deamon*. Hopefully, **launchd** makes it pretty easy. Let's see how.
+
+First, you will need to create a *property list file* that will tell *launchd* what to do, how and when. As root, create `/Library/LaunchDeamons/org.kubler.WABACMachine.plist` and edit it :
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>The WABAC Machine</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>./WABACMachine.sh</string>
+        <string>backup</string>
+        <string>-c</string>
+        <string>/path/to/your/config_file.conf</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/path/where/WABACMachine/is/</string>
+    <key>StandardOutPath</key>
+    <string>/var/log/WABACMachine.log</string
+    <key>StandardErrorPath</key>
+    <string>/var/log/WABACMachine.log</string>
+    <key>KeepAlive</key>
+    <false/>
+    <key>AbandonProcessGroup</key>
+    <true/>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>StartInterval</key>
+    <integer>3600</integer>
+</dict>
+</plist>
+```
+
+Basically, you created a config file for launchd that asks it to run `/path/where/WABACMachine/is/WABACMachine.sh backup -c /path/to/your/config_file.conf` every hours (3600 seconds) and to output everything (including errors) in `/var/log/WABACMachine.log`.
+
+This is just one example. You can create your own property list file to suit your needs (you can restrict CPU and/or memory usage, start the job on a precise schedule, etc.).
+
+Also notice that Apple strongly recommends to put your scripts in `/usr/local/libexec`. So that's where your `WABACMachine.sh` file should go (don't forget to edit the `WorkingDirectory` entry of your property list file to reflect this).
+
+Once you are done, save the file and load it, so that launchd knows that it has to deal with it. As root :
+```bash
+launchctl load /System/Library/org.kubler.WABACMachine.plist
+```
+
+That's it, you're done !
+
+For further help regarding *launchd* and creating launchd deamons/agents, you may want to read :
+
+  - https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html
+  - https://developer.apple.com/library/mac/documentation/Darwin/Reference/ManPages/man5/launchd.plist.5.html#//apple_ref/doc/man/5/launchd.plist
 
 ## Using cron
 
