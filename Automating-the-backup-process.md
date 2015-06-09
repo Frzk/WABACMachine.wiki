@@ -1,10 +1,10 @@
 It's generally a good idea to automate your backup process, so you don't have to think about it, and you don't have to run it manually.
 
-  * Using systemd (Linux)
-  * Using launchd (OSX)
-  * Using cron
+  * [Using systemd (Linux)](#Using systemd (Linux))
+  * [Using launchd (OSX)](#Using launchd (OSX))
+  * [Using cron](#Using cron)
 
-## Using systemd
+## Using systemd (Linux)
 
 ### Setting up a systemd unit
 
