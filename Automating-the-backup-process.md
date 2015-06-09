@@ -35,12 +35,12 @@ StopWhenUnneeded=yes
 
 Finally, create the needed directory :
 ```bash
-# mkdir /etc/systemd/system/timer-hourly.target.wants
+mkdir /etc/systemd/system/timer-hourly.target.wants
 ```
 
 Enable the hourly timer you just created :
 ```bash
-# systemctl enable timer-hourly.timer
+systemctl enable timer-hourly.timer
 ```
 
 To make something run each hour, you just have to create a systemd service file for it in `/etc/systemd/system/timer-hourly.target.wants`.
@@ -62,7 +62,7 @@ ExecStart=/path/to/WABACMachine.sh backup -c /path/to/config_file.conf
 
 At this point you might want to disable the hourly timer if you haven't setup your WABAC Machine properly. To do so, run :
 ```bash    
-# systemctl disable timer-hourly.timer
+systemctl disable timer-hourly.timer
 ```
 
 Setup your WABAC Machine, test it, and re-enable `timer-hourly.timer` after.
@@ -128,7 +128,7 @@ For further help regarding *launchd* and creating launchd deamons/agents, you ma
 
 If you want to keep your scheduled tasks in cron, edit your crontab as root :
 ```bash
-# crontab -e
+crontab -e
 ```
 
 And add an entry for the WABAC Machine :
