@@ -123,4 +123,4 @@ sudo ./WABACMachine.sh backup -c <config_file>
 
 If you are not really confident, you can set the WABAC Machine to conduct a dry run.
 
-Once everything is OK and checked, you will probably want to automate the backup process.
+Once everything is OK and checked, you will probably want to [[automate the backup process|Automating-the-backup-process]].
