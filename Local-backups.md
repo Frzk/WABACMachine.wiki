@@ -2,7 +2,9 @@ If you plan to backup **local** files (eg. your home directory) to an external h
 
 ## Requirements
 
-First, download the WABAC Machine from the git repo.
+First, if not already done, please read the [[Getting started page|getting-started]].
+
+Done ? OK, let's go !
 
 From the command line, `cd` to the directory where you put the WABAC Machine.
 
