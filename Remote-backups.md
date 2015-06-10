@@ -1,5 +1,3 @@
-# Preamble
-
 Due to its internals, the WABAC Machine only supports remote backups in a precise way. In fact, the WABAC Machine will run properly only if the destination is **local**. But, obvisously, and thanks to UNIX, a local destination can be a remote share mounted in the local filesystem tree.
 
 Sadly, if you plan to use a rsync module or SSH, you can't use mount. But you may use another *trick* (not ideal, but still working) which consists in **pulling** the data (the server runs the WABAC Machine and connects to the client(s)) instead of pushing it (the client runs the WABAC Machine).
@@ -51,5 +49,44 @@ Which would allow you to set your source (in your WABAC Machine configuration fi
 source=client1/home
 ```
 
-
 The manpages for **rsync**, **ssh_config** and **ssh-keygen** should help you here.
+
+# Initialization
+
+If you have a preflight script to mount a remote share, it's time to run it !
+
+Once done, initialize the WABAC Machine :
+```bash
+sudo WABACMachine.sh init <source> <destination>
+```
+Please replace `<source>` and `<destination>` with the actual source and destination.
+
+For example, if you want to backup your home directory (/home/john) to a remote NFS share mounted in /media/nfs-backups, you would type :
+```bash
+sudo WABACMachine.sh init /home/john/ /media/nfs-backups
+```
+
+If you want to backup the home directories from a distant host called `client1` through SSH, you would type :
+```bash
+sudo WABACMachine.sh init client1:/home/ /backups
+```
+
+If everything runs fine, you should see something like this :
+```bash
+The WABAC Machine has been successfully initialized.
+
+Run 'WABACMachine.sh backup' as root to create a new backup.
+Run 'WABACMachine.sh help' to get some help.
+```
+
+The WABAC Machine has created a default configuration file called `WABACMachine.conf` where you are. You can edit it to suit your needs.
+
+The WABAC Machine has also created a file called `.wabac_machine_is_present` in `/media/nfs-backups`. This will make sure we use this destination.
+
+You should now edit your configuration file and fill the `preflight` and `postflight` preferences if you have to.
+
+And that's it ! You are ready to go !
+
+If you are not really confident, you can set the WABAC Machine to conduct a dry run.
+
+Once everything is OK and checked, you will probably want to [[automate the backup process|automating-the-backup-process]].
