@@ -94,4 +94,5 @@ The destination **must** be :
 ## Initializing the WABAC Machine
 
 If both source and destination are local, you should go on and read the page about [[local backups|local-backups]].
+
 If your source or your destination is distant, you should go on and read the page about [[remote backups|remote-backups]].
