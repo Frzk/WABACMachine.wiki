@@ -20,7 +20,35 @@ There are basically 2 ways of getting this working. You can either:
 
 The first method isn't covered by this documentation. You will easily find help about this subject on the Internet.
 
-The second method makes use of [[preflight/postflight scripts|]]. You can even use some functions available in [[the WABAC Tools|wabac-tools]] to get done quickly.
+The second method makes use of [[preflight/postflight scripts|]]. The idea is to mount the share via a preflight script, and to unmount it via a postflight script. The [[WABAC Tools|wabac-tools]] provides some functions that might help you get done with this strategy.
 
 # Working with SSH or a rsync module
 
+It's pretty straightforward. You just have to put the SSH or rsync module connexion string as your source.
+
+## rsync module
+For a rsync module, it means that your source should match one of the following template :
+- `[USER@]HOST::SRC`
+- `rsync://[USER@]HOST[:PORT]/SRC`
+
+## SSH
+For SSH, your source should match this template :
+- `[USER@]HOST:SRC`
+
+:warning: If you plan to use SSH, you should really consider using **keys** along with **ssh_config**.
+
+For example, in your `/etc/ssh/ssh_config`, you could specify :
+```ini
+Host client1
+    HostName client1.domain.com
+    Port 22000
+    User backup
+    IdentityFile ~/.ssh/backup-client1.key
+```
+
+Which would allow you to set your source (in your WABAC Machine configuration file) as such :
+```bash
+source=client1/home
+```
+
+The manpages for **ssh_config** and **ssh-keygen** should help you here.
