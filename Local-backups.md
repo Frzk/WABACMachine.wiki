@@ -38,57 +38,6 @@ The WABAC Machine has also created a file called `.wabac_machine_is_present` in 
 
 Congratulations, you are now ready to run the WABAC Machine !
 
-### Specifying *source*
-
-Specifying `<source>` is a little bit tricky.
-
-If you put a trailing slash, the WABAC Machine will backup the **content** of the directory.
-
-If you omit the trailing slash, the WABAC Machine will backup **the folder AND its content**.
-
-Here is a little example, so you might understand better :
-
-**With** a trailing slash :
-```bash
-source=/home/john/    # Notice the trailing slash
-destination=/media/backups
-```
-
-You will end up with :
-```bash
-$ tree /media/backups
-2015-06-05-152031
-  - Documents
-     - ...
-  - Music
-     - ...
-  - Photos
-     - ...
-  - Videos
-     - ...
-```
-
-**Without** a trailing slash :
-```bash
-source=/home/john    # Notice : no trailing slash
-destination=/media/backups
-```
-
-You will end up with :
-```bash
-$ tree /media/backups
-2015-06-05-152031
-  - john             # The difference is HERE !
-     - Documents
-        - ...
-     - Music
-        - ...
-     - Photos
-        - ...
-     - Videos
-        - ...
-```
-
 ### Specifying a configuration file
 
 If you want to specify a custom path or name for your config file, you can use the `-c` option when running `init` :
