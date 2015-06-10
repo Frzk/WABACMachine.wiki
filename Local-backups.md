@@ -1,6 +1,6 @@
 If you plan to backup **local** files (eg. your home directory) to an external hard disk drive, to a separate partition or in a specific folder, you are doing **local backups**.
 
-## Requirements
+# Requirements
 
 First, if not already done, please read the [[Getting started page|getting-started]].
 
@@ -12,7 +12,7 @@ For example, mine is kept in `~/Shell/WABACMachine/`, so I would :
 ```bash
 cd ~/Shell/WABACMachine
 ```
-## Initialization
+# Initialization
 
 From here, run :
 ```bash
@@ -40,7 +40,7 @@ The WABAC Machine has also created a file called `.wabac_machine_is_present` in 
 
 Congratulations, you are now ready to run the WABAC Machine !
 
-### Specifying a configuration file
+## Specifying a configuration file
 
 If you want to specify a custom path or name for your config file, you can use the `-c` option when running `init` :
 ```bash
@@ -60,7 +60,7 @@ Run 'WABACMachine.sh backup -c /etc/WABACMachine/Homes.conf' as root to create a
 Run 'WABACMachine.sh help' to get some help.
 ```
 
-## First run
+# First run
 
 The first run will probably take quite some time. Once your WABAC Machine is initialized and configured properly, you just have to run :
 ```bash
