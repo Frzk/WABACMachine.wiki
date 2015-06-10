@@ -20,7 +20,7 @@ There are basically 2 ways of getting this working. You can either:
 
 The first method isn't covered by this documentation. You will easily find help about this subject on the Internet.
 
-The second method makes use of [[preflight/postflight scripts|]]. The idea is to mount the share via a preflight script, and to unmount it via a postflight script. The [[WABAC Tools|wabac-tools]] provides some functions that might help you get done with this strategy.
+The second method makes use of [[preflight/postflight scripts|preflight-and-postflight-scripts]]. The idea is to mount the share via a preflight script, and to unmount it via a postflight script. The [[WABAC Tools|wabac-tools]] provides some functions that might help you get done with this strategy.
 
 # Working with SSH or a rsync module
 
