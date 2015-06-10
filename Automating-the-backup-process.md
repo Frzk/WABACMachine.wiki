@@ -4,9 +4,9 @@ It's generally a good idea to automate your backup process, so you don't have to
   * [Using launchd (OSX)](#using-launchd-osx)
   * [Using cron](#using-cron)
 
-## Using systemd (Linux)
+# Using systemd (Linux)
 
-### Setting up a systemd unit
+## Setting up a systemd unit
 
 Using systemd to schedule the job allows you to precisely allocate resources for the job to run properly (`IOSchedulingPriority`, `Nice`, ...). It also allows you to set dependencies between units, eg. mounting the destination volume before starting the backup.
 
@@ -69,7 +69,7 @@ Setup your WABAC Machine, test it, and re-enable `timer-hourly.timer` after.
 
 **Important note** : those are examples that are known to work. You may want to specify others values, depending on your setup, needs and system.
 
-## Using launchd (OSX)
+# Using launchd (OSX)
 
 With OSX, the best way to automate a process such as the WABAC Machine is to create a *deamon*. Hopefully, **launchd** makes it pretty easy. Let's see how.
 
@@ -124,7 +124,7 @@ For further help regarding *launchd* and creating launchd deamons/agents, you ma
   - https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html
   - https://developer.apple.com/library/mac/documentation/Darwin/Reference/ManPages/man5/launchd.plist.5.html#//apple_ref/doc/man/5/launchd.plist
 
-## Using cron
+# Using cron
 
 If you want to keep your scheduled tasks in cron, edit your crontab as root :
 ```bash
