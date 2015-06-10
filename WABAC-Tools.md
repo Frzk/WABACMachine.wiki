@@ -1,6 +1,6 @@
 The WABAC Machine repo contains a small file called **WABACMachine-tools.sh**.
 
-This file contains a few functions that may help you build your preflight/postflight scripts. You can either ignore it, or read it and use it if you find it useful.
+This file contains a few functions that may help you build your [[preflight/postflight scripts|preflight-and-postflight-scripts]]. You can either ignore it, or read it and use it if you find it useful.
 
 # How to use
 
