@@ -1,8 +1,8 @@
 # Preamble
 
-Due to its internals, the WABAC Machine only supports remote backups in a precise way. In fact, the WABAC Machine only supports to run with a **local destination**. But, thanks to UNIX, a local destination can be a remote share mounted in the local filesystem tree.
+Due to its internals, the WABAC Machine only supports remote backups in a precise way. In fact, the WABAC Machine will run properly only if the destination is **local**. But, obvisously, and thanks to UNIX, a local destination can be a remote share mounted in the local filesystem tree.
 
-Sadly, if you plan to use a rsync module or SSH, you can't use mount. But you may use another "trick" : **pull** data (server runs the WABAC Machine and connects the client) instead of pushing it (client runs the WABAC Machine).
+Sadly, if you plan to use a rsync module or SSH, you can't use mount. But you may use another *trick* (not ideal, but still working) which consists in **pulling** the data (the server runs the WABAC Machine and connects to the client(s)) instead of pushing it (the client runs the WABAC Machine).
 
 | Protocol     | Support                                                  |
 |--------------|----------------------------------------------------------|
@@ -51,4 +51,5 @@ Which would allow you to set your source (in your WABAC Machine configuration fi
 source=client1/home
 ```
 
-The manpages for **ssh_config** and **ssh-keygen** should help you here.
+
+The manpages for **rsync**, **ssh_config** and **ssh-keygen** should help you here.
