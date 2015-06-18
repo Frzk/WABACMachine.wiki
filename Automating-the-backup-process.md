@@ -6,8 +6,6 @@ It's generally a good idea to automate your backup process, so you don't have to
 
 # Using systemd (Linux)
 
-## Setting up a systemd unit
-
 Using systemd to schedule the job allows you to precisely allocate resources for the job to run properly (`IOSchedulingPriority`, `Nice`, ...). It also allows you to set dependencies between units, eg. mounting the destination volume before starting the backup.
 
 Let's see how to setup such a systemd unit.
