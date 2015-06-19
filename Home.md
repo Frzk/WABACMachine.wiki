@@ -1,4 +1,4 @@
-Welcome to the **WABAC Machine** - an open-source, simple and powerful backup utility that helps you keep your digital life safe.
+Welcome to the **WABAC Machine** - an open-source, simple and powerful **backup** utility that helps you keep your digital life safe.
 
 
 This wiki is the main source of documentation for users and developers. If this is your first time hearing about the WABAC Machine, we recommend starting with the [[Getting started|getting-started]] page.
