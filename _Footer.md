@@ -1,0 +1,1 @@
+Copyright &copy; 2009-2015 [François Kubler](http://francois.kubler.org/) ([@fkubler](https://twitter.com/fkubler))
