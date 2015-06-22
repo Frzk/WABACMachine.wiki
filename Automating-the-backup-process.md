@@ -81,7 +81,7 @@ First, you will need to create a *property list file* that will tell *launchd* w
     <string>The WABAC Machine</string>
     <key>ProgramArguments</key>
     <array>
-        <string>./WABACMachine.sh</string>
+        <string>/path/where/WABACMachine/is/WABACMachine.sh</string>
         <string>backup</string>
         <string>-c</string>
         <string>/path/to/your/config_file.conf</string>
