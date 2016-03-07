@@ -46,7 +46,7 @@ Host client1
 
 Which would allow you to set your source (in your WABAC Machine configuration file) as such :
 ```bash
-source=client1/home
+source=client1:/home
 ```
 
 The manpages for **rsync**, **ssh_config** and **ssh-keygen** should help you here.
