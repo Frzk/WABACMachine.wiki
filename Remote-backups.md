@@ -79,9 +79,9 @@ Run 'WABACMachine.sh backup' as root to create a new backup.
 Run 'WABACMachine.sh help' to get some help.
 ```
 
-The WABAC Machine has created a default configuration file called `WABACMachine.conf` where you are. You can edit it to suit your needs.
+The WABAC Machine has created a default configuration file called `WABACMachine.conf` in your current working directory. You can edit it to suit your needs.
 
-The WABAC Machine has also created a file called `.wabac_machine_is_present` in `/media/nfs-backups`. This will make sure we use this destination.
+The WABAC Machine has also created a file called `.wabac_machine_is_present` in `<destination>`. This will make sure we use this destination and not something such as an empty mount point.
 
 You should now edit your configuration file and fill the `preflight` and `postflight` preferences if you have to.
 
