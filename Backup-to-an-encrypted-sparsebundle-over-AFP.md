@@ -1,5 +1,3 @@
-# Backup to an encrypted sparsebundle over AFP
-
 Also known as mimicking Apple's Time Machine&copy; !
 
 ## Overview
